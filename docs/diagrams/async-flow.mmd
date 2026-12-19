@@ -1,0 +1,28 @@
+sequenceDiagram
+  autonumber
+  actor U as Пользователь
+  participant UI as TaskCard (presenter)
+  participant C as TaskBoardContainer + useProjectTasks
+  participant S as Redux store (tasksSlice)
+  participant T as thunk changeTaskStatus
+  participant API as ApiClient → mock/REST
+  participant L as listenerMiddleware
+  participant N as notifications
+  participant D as dashboard
+
+  U->>UI: клик «→»
+  UI->>C: onMove(task, 'in_progress')
+  C->>T: dispatch(changeTaskStatus)
+  T-->>S: pending — оптимистично меняем статус
+  T->>API: PATCH /tasks/:id
+  alt успех
+    API-->>T: 200 Task
+    T-->>S: fulfilled — данные сервера
+    T->>L: dispatch(domain/taskStatusChanged)
+    L->>N: notify('«…» → «В работе»')
+    T-->>D: тот же action в dashboardSlice: stale = true
+  else ошибка
+    API-->>T: 503
+    T-->>S: rejected — откат статуса, mutationError
+    L->>N: notify(error)
+  end

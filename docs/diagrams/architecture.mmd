@@ -1,0 +1,66 @@
+flowchart TB
+  subgraph APP["app — композиционный корень"]
+    direction LR
+    Main["main.tsx / App"] --> Providers["AppProviders<br/>Redux Provider · ThemeProvider · ApiContext"]
+    Providers --> Router["router<br/>RequireAuth · lazy-страницы"]
+    Store["store.ts<br/>makeStore(deps)<br/>combineReducers + listenerMiddleware"]
+    Deps["dependencies.ts<br/>мок-API или fetch (VITE_API_URL)"]
+    Layout["AppLayout<br/>шапка, навигация"]
+  end
+
+  subgraph PAGES["pages — композиция фич под маршрут"]
+    direction LR
+    PDash["DashboardPage"]
+    PProjects["ProjectsPage"]
+    PProject["ProjectPage<br/>ProjectHeader + TaskBoard"]
+    PProfile["ProfilePage"]
+    PSettings["SettingsPage"]
+  end
+
+  subgraph FEATURES["features — независимые модули (container · ui · hooks · model · api)"]
+    direction LR
+    FAuth["auth<br/>вход, сессия, профиль"]
+    FProjects["projects<br/>список и создание"]
+    FTasks["tasks<br/>канбан, CRUD,<br/>оптимистичные обновления"]
+    FDash["dashboard<br/>аналитика, графики"]
+    FNotif["notifications<br/>колокольчик, тосты"]
+    FSettings["settings<br/>тема, параметры мока"]
+  end
+
+  subgraph SHARED["shared — без бизнес-логики"]
+    direction LR
+    SApi["api<br/>ApiClient · contracts<br/>createAppAsyncThunk · mock server"]
+    SEvents["events<br/>domainEvents (шина)"]
+    SUi["ui<br/>Button · Card · AsyncBoundary<br/>ThemeContext"]
+    SHooks["hooks<br/>useDebouncedValue<br/>useClickOutside …"]
+    SLib["lib · model<br/>tokenStorage · RequestStatus"]
+  end
+
+  Router --> PAGES
+  Router --> Layout
+  Layout --> FAuth
+  Layout --> FNotif
+  PDash --> FDash
+  PProjects --> FProjects
+  PProject --> FProjects
+  PProject --> FTasks
+  PProfile --> FAuth
+  PSettings --> FSettings
+  Store -. "reducers + listeners" .-> FEATURES
+  Deps -. "внедряется как extraArgument" .-> Store
+  FEATURES --> SHARED
+
+  FTasks == "taskStatusChanged / taskCreated" ==> SEvents
+  FProjects == "projectCreated" ==> SEvents
+  FAuth == "userLoggedIn / userLoggedOut" ==> SEvents
+  SEvents == "подписка" ==> FNotif
+  SEvents == "инвалидация (stale)" ==> FDash
+
+  classDef app fill:#eef2ff,stroke:#6366f1,color:#1e1b4b
+  classDef page fill:#ecfeff,stroke:#0891b2,color:#083344
+  classDef feat fill:#ecfdf5,stroke:#10b981,color:#064e3b
+  classDef shared fill:#fffbeb,stroke:#f59e0b,color:#451a03
+  class Main,Providers,Router,Store,Deps,Layout app
+  class PDash,PProjects,PProject,PProfile,PSettings page
+  class FAuth,FProjects,FTasks,FDash,FNotif,FSettings feat
+  class SApi,SEvents,SUi,SHooks,SLib shared

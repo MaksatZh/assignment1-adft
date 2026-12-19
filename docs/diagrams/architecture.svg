@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1010" viewBox="0 0 1500 1010" font-family="Arial, Helvetica, sans-serif">
+<defs>
+<marker id="a" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="g" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#059669"/></marker>
+<marker id="r" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+</defs><rect width="100%" height="100%" fill="#ffffff"/>
+<text x="750.0" y="32" font-size="20" font-weight="bold" fill="#1e293b" text-anchor="middle">TaskFlow — архитектура модульного фронтенд-приложения (React + Redux Toolkit)</text>
+<rect x="20" y="50" width="1460" height="150" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="36" y="70" font-size="13" font-weight="bold" fill="#6366f1" text-anchor="start">app — композиционный корень</text>
+<rect x="40.0" y="80" width="215" height="100" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="147.5" y="102" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">main.tsx / App</text>
+<text x="147.5" y="122" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">точка входа</text>
+<line x1="255.0" y1="130" x2="279.0" y2="130" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="281.0" y="80" width="215" height="100" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="388.5" y="102" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">AppProviders</text>
+<text x="388.5" y="122" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">Redux Provider</text>
+<text x="388.5" y="139" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">ThemeProvider · ApiContext</text>
+<line x1="496.0" y1="130" x2="520.0" y2="130" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="522.0" y="80" width="215" height="100" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="629.5" y="102" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">router</text>
+<text x="629.5" y="122" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">RequireAuth</text>
+<text x="629.5" y="139" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">lazy-загрузка страниц</text>
+<line x1="737.0" y1="130" x2="761.0" y2="130" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="763.0" y="80" width="215" height="100" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="870.5" y="102" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">AppLayout</text>
+<text x="870.5" y="122" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">шапка, навигация</text>
+<text x="870.5" y="139" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">виджеты фич</text>
+<rect x="1004.0" y="80" width="215" height="100" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="1111.5" y="102" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">store.ts</text>
+<text x="1111.5" y="122" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">makeStore(deps)</text>
+<text x="1111.5" y="139" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">combineReducers</text>
+<text x="1111.5" y="156" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">listenerMiddleware</text>
+<rect x="1245.0" y="80" width="215" height="100" rx="10" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+<text x="1352.5" y="102" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">dependencies.ts</text>
+<text x="1352.5" y="122" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">мок-API или fetch</text>
+<text x="1352.5" y="139" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">(VITE_API_URL)</text>
+<line x1="1245.0" y1="130" x2="1221.0" y2="130" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="1232.0" y="122" font-size="11" font-weight="bold" fill="#6366f1" text-anchor="middle">DI</text>
+<rect x="20" y="225" width="1460" height="110" rx="14" fill="#ecfeff" stroke="#0891b2" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="36" y="245" font-size="13" font-weight="bold" fill="#0891b2" text-anchor="start">pages — тонкий слой композиции фич под маршрут</text>
+<rect x="40.0" y="255" width="200" height="62" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+<text x="140.0" y="277" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">LoginPage</text>
+<text x="140.0" y="297" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">auth</text>
+<rect x="284.0" y="255" width="200" height="62" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+<text x="384.0" y="277" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">ProfilePage</text>
+<text x="384.0" y="297" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">auth</text>
+<rect x="528.0" y="255" width="200" height="62" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+<text x="628.0" y="277" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">ProjectsPage</text>
+<text x="628.0" y="297" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">projects</text>
+<rect x="772.0" y="255" width="200" height="62" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+<text x="872.0" y="277" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">ProjectPage</text>
+<text x="872.0" y="297" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">projects + tasks</text>
+<rect x="1016.0" y="255" width="200" height="62" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+<text x="1116.0" y="277" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">DashboardPage</text>
+<text x="1116.0" y="297" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">dashboard</text>
+<rect x="1260.0" y="255" width="200" height="62" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+<text x="1360.0" y="277" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">SettingsPage</text>
+<text x="1360.0" y="297" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">settings</text>
+<line x1="629.5" y1="180" x2="629.5" y2="253" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="360" width="1460" height="250" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="36" y="602" font-size="13" font-weight="bold" fill="#10b981" text-anchor="start">features — независимые функциональные модули (доступ извне только через index.ts)</text>
+<rect x="40.0" y="380" width="215" height="200" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+<text x="147.5" y="402" font-size="16" font-weight="bold" fill="#065f46" text-anchor="middle">auth</text>
+<text x="147.5" y="422" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">вход, выход, сессия</text>
+<text x="147.5" y="438" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">профиль, RequireAuth</text>
+<rect x="54.0" y="460" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="147.5" y="474" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">containers/</text>
+<rect x="54.0" y="483" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="147.5" y="497" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">ui/  (presenters)</text>
+<rect x="54.0" y="506" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="147.5" y="520" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">hooks/</text>
+<rect x="54.0" y="529" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="147.5" y="543" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">model/  (slice, thunks)</text>
+<rect x="54.0" y="552" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="147.5" y="566" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">api/</text>
+<rect x="281.0" y="380" width="215" height="200" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+<text x="388.5" y="402" font-size="16" font-weight="bold" fill="#065f46" text-anchor="middle">projects</text>
+<text x="388.5" y="422" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">список, создание</text>
+<text x="388.5" y="438" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">entityAdapter</text>
+<rect x="295.0" y="460" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="388.5" y="474" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">containers/</text>
+<rect x="295.0" y="483" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="388.5" y="497" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">ui/  (presenters)</text>
+<rect x="295.0" y="506" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="388.5" y="520" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">hooks/</text>
+<rect x="295.0" y="529" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="388.5" y="543" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">model/  (slice, thunks)</text>
+<rect x="295.0" y="552" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="388.5" y="566" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">api/</text>
+<rect x="522.0" y="380" width="215" height="200" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+<text x="629.5" y="402" font-size="16" font-weight="bold" fill="#065f46" text-anchor="middle">tasks</text>
+<text x="629.5" y="422" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">канбан, CRUD, фильтры</text>
+<text x="629.5" y="438" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">оптимистичные обновления</text>
+<rect x="536.0" y="460" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="629.5" y="474" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">containers/</text>
+<rect x="536.0" y="483" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="629.5" y="497" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">ui/  (presenters)</text>
+<rect x="536.0" y="506" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="629.5" y="520" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">hooks/</text>
+<rect x="536.0" y="529" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="629.5" y="543" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">model/  (slice, thunks)</text>
+<rect x="536.0" y="552" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="629.5" y="566" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">api/</text>
+<rect x="763.0" y="380" width="215" height="200" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+<text x="870.5" y="402" font-size="16" font-weight="bold" fill="#065f46" text-anchor="middle">dashboard</text>
+<text x="870.5" y="422" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">сводка, 3 графика</text>
+<text x="870.5" y="438" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">инвалидация по событиям</text>
+<rect x="777.0" y="460" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="870.5" y="474" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">containers/</text>
+<rect x="777.0" y="483" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="870.5" y="497" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">ui/  (presenters)</text>
+<rect x="777.0" y="506" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="870.5" y="520" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">hooks/</text>
+<rect x="777.0" y="529" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="870.5" y="543" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">model/  (slice, thunks)</text>
+<rect x="777.0" y="552" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="870.5" y="566" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">api/</text>
+<rect x="1004.0" y="380" width="215" height="200" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+<text x="1111.5" y="402" font-size="16" font-weight="bold" fill="#065f46" text-anchor="middle">notifications</text>
+<text x="1111.5" y="422" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">колокольчик, тосты</text>
+<text x="1111.5" y="438" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">глобальные ошибки</text>
+<rect x="1018.0" y="460" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="1111.5" y="474" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">containers/</text>
+<rect x="1018.0" y="483" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="1111.5" y="497" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">ui/  (presenters)</text>
+<rect x="1018.0" y="506" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="1111.5" y="520" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">hooks/</text>
+<rect x="1018.0" y="529" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="1111.5" y="543" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">model/  (slice, listeners)</text>
+<rect x="1245.0" y="380" width="215" height="200" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+<text x="1352.5" y="402" font-size="16" font-weight="bold" fill="#065f46" text-anchor="middle">settings</text>
+<text x="1352.5" y="422" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">тема (Context)</text>
+<text x="1352.5" y="438" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">задержка / сбои мока</text>
+<rect x="1259.0" y="460" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="1352.5" y="474" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">containers/</text>
+<rect x="1259.0" y="483" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="1352.5" y="497" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">ui/  (presenters)</text>
+<rect x="1259.0" y="506" width="187" height="19" rx="4" fill="#f0fdf4" stroke="#a7f3d0" stroke-width="1"/>
+<text x="1352.5" y="520" font-size="11" font-weight="normal" fill="#065f46" text-anchor="middle">model/  (slice, listener)</text>
+<line x1="140.0" y1="317" x2="117.5" y2="378" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="384.0" y1="317" x2="177.5" y2="378" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="628.0" y1="317" x2="418.5" y2="378" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="872.0" y1="317" x2="448.5" y2="378" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="872.0" y1="317" x2="629.5" y2="378" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="1116.0" y1="317" x2="870.5" y2="378" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="1360.0" y1="317" x2="1352.5" y2="378" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="40" y="640" width="1420" height="46" rx="23" fill="#fff7ed" stroke="#d97706" stroke-width="2"/>
+<text x="750.0" y="669" font-size="13" font-weight="bold" fill="#92400e" text-anchor="middle">shared/events — доменные события (шина через Redux + listenerMiddleware): userLoggedIn · userLoggedOut · projectCreated · taskCreated · taskStatusChanged · taskDeleted</text>
+<line x1="147.5" y1="580" x2="147.5" y2="638" stroke="#059669" stroke-width="2.2" marker-end="url(#g)"/>
+<line x1="388.5" y1="580" x2="388.5" y2="638" stroke="#059669" stroke-width="2.2" marker-end="url(#g)"/>
+<line x1="629.5" y1="580" x2="629.5" y2="638" stroke="#059669" stroke-width="2.2" marker-end="url(#g)"/>
+<text x="440.5" y="620" font-size="12" font-weight="bold" fill="#059669" text-anchor="middle">публикуют</text>
+<line x1="870.5" y1="640" x2="870.5" y2="582" stroke="#d97706" stroke-width="2.2" marker-end="url(#r)"/>
+<line x1="1111.5" y1="640" x2="1111.5" y2="582" stroke="#d97706" stroke-width="2.2" marker-end="url(#r)"/>
+<text x="991.0" y="620" font-size="12" font-weight="bold" fill="#d97706" text-anchor="middle">подписываются</text>
+<text x="1352.5" y="625" font-size="11" font-weight="normal" fill="#92400e" text-anchor="middle">все фичи: сброс</text>
+<text x="1352.5" y="639" font-size="11" font-weight="normal" fill="#92400e" text-anchor="middle">по userLoggedOut</text>
+<rect x="20" y="710" width="1460" height="170" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="36" y="730" font-size="13" font-weight="bold" fill="#f59e0b" text-anchor="start">shared — переиспользуемый код без бизнес-логики</text>
+<rect x="40.0" y="740" width="300" height="120" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="190.0" y="762" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">api</text>
+<text x="190.0" y="782" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">ApiClient (интерфейс)</text>
+<text x="190.0" y="799" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">contracts (DTO)</text>
+<text x="190.0" y="816" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">createAppAsyncThunk</text>
+<text x="190.0" y="833" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">mock server</text>
+<rect x="413.3333333333333" y="740" width="300" height="120" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="563.3333333333333" y="762" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">ui</text>
+<text x="563.3333333333333" y="782" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">Button · Card · Badge</text>
+<text x="563.3333333333333" y="799" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">AsyncBoundary</text>
+<text x="563.3333333333333" y="816" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">ThemeContext</text>
+<rect x="786.6666666666666" y="740" width="300" height="120" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="936.6666666666666" y="762" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">hooks</text>
+<text x="936.6666666666666" y="782" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">useDebouncedValue</text>
+<text x="936.6666666666666" y="799" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">useClickOutside</text>
+<text x="936.6666666666666" y="816" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">useDocumentTitle</text>
+<rect x="1160.0" y="740" width="300" height="120" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="1310.0" y="762" font-size="15" font-weight="bold" fill="#1e293b" text-anchor="middle">lib · model</text>
+<text x="1310.0" y="782" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">tokenStorage, format</text>
+<text x="1310.0" y="799" font-size="12" font-weight="normal" fill="#334155" text-anchor="middle">RequestStatus</text>
+<text x="750.0" y="705" font-size="1" font-weight="normal" fill="#1e293b" text-anchor="middle"></text>
+<rect x="60.0" y="915" width="260" height="60" rx="30" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="190.0" y="940" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">Mock REST server</text>
+<text x="190.0" y="958" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">или реальный REST API</text>
+<line x1="190.0" y1="860" x2="190.0" y2="913" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M 1111.5 180 C 1111.5 300, 1470 300, 1470 370" stroke="#6366f1" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+<text x="1350" y="215" font-size="11" font-weight="bold" fill="#6366f1" text-anchor="middle">reducers + listeners</text>
+<line x1="453.3333333333333" y1="925" x2="493.3333333333333" y2="925" stroke="#475569" stroke-width="2" marker-end="url(#a)"/>
+<text x="503.3333333333333" y="929" font-size="12" font-weight="normal" fill="#1e293b" text-anchor="start">импорт / использование</text>
+<line x1="453.3333333333333" y1="949" x2="493.3333333333333" y2="949" stroke="#6366f1" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<text x="503.3333333333333" y="953" font-size="12" font-weight="normal" fill="#1e293b" text-anchor="start">регистрация, внедрение зависимостей</text>
+<line x1="873.3333333333333" y1="925" x2="913.3333333333333" y2="925" stroke="#059669" stroke-width="2" marker-end="url(#g)"/>
+<text x="923.3333333333333" y="929" font-size="12" font-weight="normal" fill="#1e293b" text-anchor="start">публикация доменного события</text>
+<line x1="873.3333333333333" y1="949" x2="913.3333333333333" y2="949" stroke="#d97706" stroke-width="2" marker-end="url(#r)"/>
+<text x="923.3333333333333" y="953" font-size="12" font-weight="normal" fill="#1e293b" text-anchor="start">подписка на событие</text>
+<text x="1173.3333333333333" y="977" font-size="12" font-weight="bold" fill="#334155" text-anchor="end">Правило зависимостей: app → pages → features → shared (фичи не импортируют друг друга)</text>
+</svg>

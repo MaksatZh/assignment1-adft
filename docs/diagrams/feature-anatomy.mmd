@@ -1,0 +1,19 @@
+flowchart LR
+  subgraph F["features/tasks"]
+    direction LR
+    IDX["index.ts<br/>публичный API"]
+    C["containers/<br/>TaskBoardContainer"]
+    H["hooks/<br/>useProjectTasks"]
+    UI["ui/<br/>TaskBoard · TaskCard ·<br/>TaskForm · TaskFilterBar"]
+    M["model/<br/>tasksSlice (thunks, reducers)<br/>filters.ts (чистая логика)"]
+    A["api/<br/>tasksApi"]
+  end
+  Page["pages/ProjectPage"] --> IDX --> C
+  C -- "props: данные + колбэки" --> UI
+  C --> H
+  H -- "useAppSelector / dispatch" --> M
+  M -- "extra.api" --> A
+  A --> Client["shared/api<br/>ApiClient"]
+  Client --> Server[("Mock server<br/>или REST API")]
+  classDef c fill:#ecfdf5,stroke:#10b981
+  class IDX,C,H,UI,M,A c
